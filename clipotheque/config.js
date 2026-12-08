@@ -1,4 +1,4 @@
-// Liens d'achat Lemon Squeezy (boutons des sections Prix et Pro)
+// Liens d'achat Stripe (boutons des sections Prix et Pro)
 window.CLIPOTHEQUE = {
   achat: {
     mensuel: "https://clipotheque.lemonsqueezy.com/checkout/buy/49973c93-f830-4895-b657-a57542e2feb7?enabled=2233901",
