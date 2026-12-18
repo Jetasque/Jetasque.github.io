@@ -25,14 +25,15 @@
 <body>
 <a class="evitement" href="#contenu">Aller au contenu</a>
 
-<nav class="barre"><div class="conteneur">
-  <a class="marque" href="#" translate="no"><img src="img/icone.png" alt="" width="28" height="28">Clipothèque</a>
-  <div class="liens"><a href="#fonctionnalites">Fonctionnalités</a><a href="#pro">Pro</a><a href="#prix">Tarifs</a><a href="#faq">FAQ</a></div>
+<nav class="barre" aria-label="Principale"><div class="conteneur">
+  <a class="marque" href="#accueil" translate="no"><img src="img/icone.png" alt="" width="28" height="28">Clipothèque</a>
+  <div class="onglets"><a href="#accueil">Accueil</a><a href="#fonctionnalites">Fonctionnalités</a><a href="#pro">Pro</a><a href="#prix">Tarifs</a><a href="#installation">Installation</a><a href="#faq">FAQ</a></div>
   <a class="btn pri" href="#prix">Acheter</a>
 </div></nav>
 
 <main id="contenu">
 
+<div class="panneau" id="accueil" data-titre="Accueil">
 <header class="hero"><div class="conteneur">
   <div class="hero-texte">
     <p class="surtitre">Pour les monteurs de streamers, sur Windows et Mac</p>
@@ -75,7 +76,15 @@
   </div>
 </div></section>
 
-<section id="fonctionnalites" class="studio" aria-labelledby="t-studio"><div class="conteneur">
+
+<aside class="suite" aria-label="Passer à l'achat"><div class="conteneur">
+  <p><b>Dès 4,99&nbsp;€ par mois</b> ou 50&nbsp;€ à vie. Remboursé sous 14&nbsp;jours.</p>
+  <div class="suite-actions"><a class="btn sec" href="#fonctionnalites">Suivant&nbsp;: fonctionnalités<svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></a><a class="btn pri" href="#prix">Acheter</a></div>
+</div></aside>
+</div>
+
+<div class="panneau" id="fonctionnalites" data-titre="Fonctionnalités">
+<section class="studio" aria-labelledby="t-studio"><div class="conteneur">
   <h2 id="t-studio">Sous-titres, emotes et GIF, sans ouvrir de logiciel de montage.</h2>
   <p class="texte-section">Le Studio transcrit le clip, te laisse corriger sur une timeline et exporte une vidéo prête à publier. Il retient tes réglages, pour que le clip suivant parte déjà au bon format.</p>
   <figure class="ecran"><img src="img/capture-studio.jpg" alt="Le Studio : sous-titres jaunes incrustés, emote et texte MDR sur la vidéo, timeline des sous-titres en bas" width="1440" height="900" loading="lazy"></figure>
@@ -117,7 +126,15 @@
   </ul>
 </div></section>
 
-<section id="pro" class="pro" aria-labelledby="t-pro"><div class="conteneur">
+
+<aside class="suite" aria-label="Passer à l'achat"><div class="conteneur">
+  <p><b>Dès 4,99&nbsp;€ par mois</b> ou 50&nbsp;€ à vie. Remboursé sous 14&nbsp;jours.</p>
+  <div class="suite-actions"><a class="btn sec" href="#pro">Suivant&nbsp;: Pro<svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></a><a class="btn pri" href="#prix">Acheter</a></div>
+</div></aside>
+</div>
+
+<div class="panneau" id="pro" data-titre="Pro">
+<section class="pro" aria-labelledby="t-pro"><div class="conteneur">
   <p class="surtitre">Clipothèque Pro</p>
   <h2 id="t-pro">Les clips de la soirée deviennent des shorts, sans toi.</h2>
   <p class="texte-section">L'onglet Auto surveille tes streamers, repère les clips qui montent et prépare les shorts. Tu valides, tu publies.</p>
@@ -141,10 +158,18 @@
       </ul>
     </div>
   </div>
-  <p class="pro-pied"><a class="btn pri grand" href="#prix">Voir le prix de Pro</a><span class="discret">Une clé Pro ouvre tout Clipothèque, plus l'onglet Auto. Publie seulement avec l'accord du streamer.</span></p>
+  <p class="pro-pied"><span class="discret">Une clé Pro ouvre tout Clipothèque, plus l'onglet Auto. Publie seulement avec l'accord du streamer.</span></p>
 </div></section>
 
-<section id="prix" class="tarifs" aria-labelledby="t-prix"><div class="conteneur">
+
+<aside class="suite" aria-label="Passer à l'achat"><div class="conteneur">
+  <p><b>Pro&nbsp;: 9,99&nbsp;€ par mois</b> ou 89&nbsp;€ à vie. Remboursé sous 14&nbsp;jours.</p>
+  <div class="suite-actions"><a class="btn pri" href="#prix">Acheter</a></div>
+</div></aside>
+</div>
+
+<div class="panneau" id="prix" data-titre="Tarifs">
+<section class="tarifs" aria-labelledby="t-prix"><div class="conteneur">
   <h2 id="t-prix">Deux formules, au mois ou à vie.</h2>
   <p class="texte-section">Paiement sécurisé par Stripe, TVA incluse. La clé de licence arrive par <span class="insecable">e-mail</span>.</p>
   <fieldset class="bascule">
@@ -189,8 +214,8 @@
   <div class="avant-install" role="note" aria-labelledby="t-avant-install">
     <svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M120,136V96a8,8,0,0,1,16,0v40a8,8,0,0,1-16,0Zm8,48a12,12,0,1,0-12-12A12,12,0,0,0,128,184ZM224,56v56c0,52.72-25.52,84.67-46.93,102.19-23.06,18.86-46,25.27-47,25.53a8,8,0,0,1-4.2,0c-1-.26-23.91-6.67-47-25.53C57.52,196.67,32,164.72,32,112V56A16,16,0,0,1,48,40H208A16,16,0,0,1,224,56Zm-16,0L48,56l0,56c0,37.3,13.82,67.51,41.07,89.81A128.25,128.25,0,0,0,128,223.62a129.3,129.3,0,0,0,39.41-22.2C194.34,179.16,208,149.07,208,112Z"/></svg>
     <div>
-      <p id="t-avant-install"><b>Avant d'installer&nbsp;: un avertissement va s'afficher, c'est prévu.</b></p>
-      <p>Clipothèque est éditée par un développeur indépendant et n'a pas encore de certificat de signature (plusieurs centaines d'euros par an). Windows affiche donc «&nbsp;Windows a protégé votre ordinateur&nbsp;»&nbsp;: clique sur <b>Informations complémentaires</b> puis <b>Exécuter quand même</b>. Sur Mac, ouvre l'appli une première fois puis va dans <b>Réglages Système &gt; Confidentialité et sécurité &gt; Ouvrir quand même</b>. Une seule fois, les mises à jour ne redemandent rien. <a href="#installation">Détails dans la FAQ</a></p>
+      <p id="t-avant-install"><b>À l'installation, Windows affiche «&nbsp;Windows a protégé votre ordinateur&nbsp;». C'est prévu.</b></p>
+      <p>Clique sur <b>Informations complémentaires</b>, puis sur <b>Exécuter quand même</b>. Une seule fois&nbsp;: les mises à jour ne redemandent rien. <a href="#installation">Voir l'installation pas à pas</a></p>
     </div>
   </div>
   <ul class="garanties">
@@ -205,7 +230,72 @@
   </div>
 </div></section>
 
-<section id="faq" class="faq" aria-labelledby="t-faq"><div class="conteneur">
+
+<aside class="suite" aria-label="Suite"><div class="conteneur">
+  <p>Déjà acheté&nbsp;? Voici comment installer Clipothèque sans te bloquer sur l'avertissement de Windows.</p>
+  <div class="suite-actions"><a class="btn sec" href="#installation">Suivant&nbsp;: installation<svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></a></div>
+</div></aside>
+</div>
+
+<div class="panneau" id="installation" data-titre="Installation">
+<section class="installation" aria-labelledby="t-installation"><div class="conteneur">
+  <h2 id="t-installation">Installer Clipothèque en deux minutes.</h2>
+  <p class="texte-section">Au premier lancement, Windows ou macOS affiche un message de sécurité. C'est normal&nbsp;: Clipothèque, éditée par un développeur indépendant, n'a pas encore de certificat de signature (plusieurs centaines d'euros par an). Deux clics suffisent, une seule fois.</p>
+
+  <div class="install-windows">
+    <div>
+      <h3><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M208,136H128a8,8,0,0,0-8,8v57.45a8,8,0,0,0,6.57,7.88l80,14.54A7.61,7.61,0,0,0,208,224a8,8,0,0,0,8-8V144A8,8,0,0,0,208,136Zm-8,70.41-64-11.63V152h64ZM96,136H32a8,8,0,0,0-8,8v40a8,8,0,0,0,6.57,7.87l64,11.64a8.54,8.54,0,0,0,1.43.13,8,8,0,0,0,8-8V144A8,8,0,0,0,96,136Zm-8,50.05-48-8.73V152H88ZM213.13,33.86a8,8,0,0,0-6.56-1.73l-80,14.55A8,8,0,0,0,120,54.55V112a8,8,0,0,0,8,8h80a8,8,0,0,0,8-8V40A8,8,0,0,0,213.13,33.86ZM200,104H136V61.22l64-11.63ZM101.13,54.22a8,8,0,0,0-6.56-1.73l-64,11.64A8,8,0,0,0,24,72v40a8,8,0,0,0,8,8H96a8,8,0,0,0,8-8V60.36A8,8,0,0,0,101.13,54.22ZM88,104H40V78.68L88,70Z"/></svg>Sur Windows</h3>
+      <ol class="etapes">
+        <li><b>Lance <code>Clipotheque-Setup</code></b><span>Télécharge-le uniquement depuis le lien de ton <span class="insecable">e-mail</span> d'achat.</span></li>
+        <li><b>Clique sur «&nbsp;Informations complémentaires&nbsp;»</b><span>Sur l'écran bleu «&nbsp;Windows a protégé votre ordinateur&nbsp;», c'est le petit lien sous le texte. Ne clique pas sur «&nbsp;Ne pas exécuter&nbsp;».</span></li>
+        <li><b>Clique sur «&nbsp;Exécuter quand même&nbsp;»</b><span>Vérifie d'abord que l'application s'appelle bien <code>Clipotheque-Setup</code>. L'installation démarre ensuite normalement.</span></li>
+      </ol>
+    </div>
+    <figure class="smartscreen" aria-hidden="true">
+      <div class="ss-fenetre">
+        <p class="ss-titre">Windows a protégé votre ordinateur</p>
+        <p class="ss-texte">Microsoft Defender SmartScreen a empêché le démarrage d'une application non reconnue.</p>
+        <p class="ss-lien"><span class="ss-repere">2</span><u>Informations complémentaires</u></p>
+        <p class="ss-texte">Application&nbsp;: Clipotheque-Setup.exe<br>Éditeur&nbsp;: Éditeur inconnu</p>
+        <p class="ss-boutons"><span class="ss-repere">3</span><span class="ss-btn ss-ok">Exécuter quand même</span><span class="ss-btn">Ne pas exécuter</span></p>
+      </div>
+      <figcaption>Schéma simplifié de l'écran Windows. Le bouton «&nbsp;Exécuter quand même&nbsp;» n'apparaît qu'après le clic sur «&nbsp;Informations complémentaires&nbsp;».</figcaption>
+    </figure>
+  </div>
+
+  <div class="install-mac">
+    <h3><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M223.3,169.59a8.07,8.07,0,0,0-2.8-3.4C203.53,154.53,200,134.64,200,120c0-17.67,13.47-33.06,21.5-40.67a8,8,0,0,0,0-11.62C208.82,55.74,187.82,48,168,48a72.2,72.2,0,0,0-40,12.13,71.56,71.56,0,0,0-90.71,9.09A74.63,74.63,0,0,0,16,123.4a127.06,127.06,0,0,0,40.14,89.73A39.8,39.8,0,0,0,83.59,224h87.68a39.84,39.84,0,0,0,29.12-12.57,125,125,0,0,0,17.82-24.6C225.23,174,224.33,172,223.3,169.59Zm-34.63,30.94a23.76,23.76,0,0,1-17.4,7.47H83.59a23.82,23.82,0,0,1-16.44-6.51A111.14,111.14,0,0,1,32,123,58.5,58.5,0,0,1,48.65,80.47,54.81,54.81,0,0,1,88,64h.78A55.45,55.45,0,0,1,123,76.28a8,8,0,0,0,10,0A55.44,55.44,0,0,1,168,64a70.64,70.64,0,0,1,36,10.35c-13,14.52-20,30.47-20,45.65,0,23.77,7.64,42.73,22.18,55.3A105.82,105.82,0,0,1,188.67,200.53ZM128.23,30A40,40,0,0,1,167,0h1a8,8,0,0,1,0,16h-1a24,24,0,0,0-23.24,18,8,8,0,1,1-15.5-4Z"/></svg>Sur Mac</h3>
+    <div class="mac-cas">
+      <div>
+        <p class="mac-version">macOS 15 ou plus récent</p>
+        <ol class="etapes compactes">
+          <li>Glisse Clipothèque dans Applications et ouvre-la.</li>
+          <li>Au message de blocage, clique sur <b>Terminé</b>.</li>
+          <li>Va dans <b>Réglages Système &gt; Confidentialité et sécurité</b>, puis clique sur <b>Ouvrir quand même</b>.</li>
+        </ol>
+      </div>
+      <div>
+        <p class="mac-version">macOS 14</p>
+        <ol class="etapes compactes">
+          <li>Glisse Clipothèque dans Applications.</li>
+          <li>Clic droit (ou Ctrl + clic) sur Clipothèque, puis <b>Ouvrir</b>.</li>
+          <li>Confirme avec <b>Ouvrir</b>.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <p class="install-une-fois"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M136,80v43.47l36.12,21.67a8,8,0,0,1-8.24,13.72l-40-24A8,8,0,0,1,120,128V80a8,8,0,0,1,16,0Zm-8-48A95.44,95.44,0,0,0,60.08,60.15C52.81,67.51,46.35,74.59,40,82V64a8,8,0,0,0-16,0v40a8,8,0,0,0,8,8H72a8,8,0,0,0,0-16H49c7.15-8.42,14.27-16.35,22.39-24.57a80,80,0,1,1,1.66,114.75,8,8,0,1,0-11,11.64A96,96,0,1,0,128,32Z"/></svg><span><b>Une seule fois.</b> Les mises à jour automatiques s'installent ensuite sans ce message. Un doute avant d'installer&nbsp;? Écris à <a href="mailto:clipotheque.support@gmail.com">clipotheque.support@gmail.com</a>.</span></p>
+</div></section>
+
+<aside class="suite" aria-label="Passer à l'achat"><div class="conteneur">
+  <p><b>Dès 4,99&nbsp;€ par mois</b> ou 50&nbsp;€ à vie. Remboursé sous 14&nbsp;jours.</p>
+  <div class="suite-actions"><a class="btn sec" href="#faq">Suivant&nbsp;: FAQ<svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></a><a class="btn pri" href="#prix">Acheter</a></div>
+</div></aside>
+</div>
+
+<div class="panneau" id="faq" data-titre="FAQ">
+<section class="faq" aria-labelledby="t-faq"><div class="conteneur">
   <div class="faq-tete">
     <h2 id="t-faq">Questions fréquentes</h2>
     <p>Une autre question&nbsp;? Écris à <a href="mailto:clipotheque.support@gmail.com">clipotheque.support@gmail.com</a></p>
@@ -221,16 +311,16 @@
     <details><summary>Quelle différence entre Clipothèque et Pro&nbsp;?<svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg></summary><p>Clipothèque fait tout le travail de montage&nbsp;: clips, VODs, vertical, Studio, sous-titres. Pro ajoute l'onglet Auto, qui surveille tes streamers et prépare les shorts sans que tu lances quoi que ce soit. Si tu as déjà l'offre à vie, écris au support&nbsp;: Pro à vie te revient à 49&nbsp;€.</p></details>
     <details><summary>Comment résilier l'abonnement&nbsp;?<svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg></summary><p>Depuis ton espace Link (app.link.com, avec l'adresse e-mail de l'achat), ou bouton « Gérer mon abonnement » dans l'appli. Tu gardes l'accès jusqu'à la fin de la période payée.</p></details>
     <details><summary>Et si ça ne me convient pas&nbsp;?<svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg></summary><p>Écris-nous dans les 14 jours suivant l'achat&nbsp;: on te rembourse. Voir la <a href="remboursement.html">politique de remboursement</a>.</p></details>
-    <details id="installation"><summary>Pourquoi un avertissement s'affiche à l'installation&nbsp;?<svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg></summary>
-      <p>Clipothèque n'est pas encore signée avec un certificat d'éditeur&nbsp;: c'est un coût de plusieurs centaines d'euros par an pour un petit éditeur indépendant. Windows et macOS préviennent donc qu'ils ne connaissent pas l'éditeur. Télécharge l'appli uniquement depuis le lien de ton e-mail d'achat, puis&nbsp;:</p>
-      <ol>
-        <li><b>Windows</b>&nbsp;: lance <code>Clipotheque-Setup</code>. Sur «&nbsp;Windows a protégé votre ordinateur&nbsp;», clique sur <b>Informations complémentaires</b>, vérifie que l'application s'appelle bien Clipothèque, puis clique sur <b>Exécuter quand même</b>.</li>
-        <li><b>Mac, macOS 15 ou plus récent</b>&nbsp;: glisse Clipothèque dans Applications et ouvre-la. Au message de blocage, clique sur <b>Terminé</b>, puis va dans <b>Réglages Système &gt; Confidentialité et sécurité</b> et clique sur <b>Ouvrir quand même</b>.</li>
-        <li><b>Mac, macOS 14</b>&nbsp;: clic droit (ou Ctrl + clic) sur Clipothèque dans Applications, <b>Ouvrir</b>, puis <b>Ouvrir</b> à nouveau.</li>
-      </ol>
-      <p>Il ne faut le faire qu'une fois&nbsp;: les mises à jour automatiques s'installent ensuite sans ce message. Un doute&nbsp;? Écris au support avant d'installer.</p></details>
+    <details id="faq-installation"><summary>Pourquoi un avertissement s'affiche à l'installation&nbsp;?<svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg></summary>
+      <p>Clipothèque n'a pas encore de certificat de signature d'éditeur, alors Windows et macOS préviennent qu'ils ne connaissent pas l'éditeur. Sur Windows, clique sur <b>Informations complémentaires</b> puis sur <b>Exécuter quand même</b>. Toutes les étapes, Mac compris, sont dans l'onglet <a href="#installation">Installation</a>.</p></details>
   </div>
 </div></section>
+
+<aside class="suite" aria-label="Passer à l'achat"><div class="conteneur">
+  <p><b>Dès 4,99&nbsp;€ par mois</b> ou 50&nbsp;€ à vie. Remboursé sous 14&nbsp;jours.</p>
+  <div class="suite-actions"><a class="btn pri" href="#prix">Acheter</a></div>
+</div></aside>
+</div>
 
 </main>
 
@@ -244,9 +334,24 @@
 // liens d'achat (modifiables dans config.js), ouverts dans un nouvel onglet
 document.querySelectorAll("[data-achat]").forEach(a=>{const u=(window.CLIPOTHEQUE||{}).achat||{};if(u[a.dataset.achat])a.href=u[a.dataset.achat];a.target="_blank";a.rel="noopener noreferrer"});
 
-// lien vers une question de la FAQ : elle s'ouvre
-const ouvrirFaq=()=>{const d=location.hash&&document.getElementById(location.hash.slice(1));if(d&&d.tagName==="DETAILS")d.open=true};
-addEventListener("hashchange",ouvrirFaq);ouvrirFaq();
+// onglets : un seul panneau visible, choisi par l'ancre de l'adresse (#prix, #faq...).
+// Sans JavaScript, tous les panneaux restent affichés les uns sous les autres.
+(function(){
+  const panneaux=[...document.querySelectorAll(".panneau")],onglets=[...document.querySelectorAll(".onglets a")],titre=document.title;
+  document.documentElement.classList.add("a-onglets");
+  const afficher=focus=>{
+    let id="";try{id=decodeURIComponent(location.hash.slice(1))}catch(e){}
+    const cible=id&&document.getElementById(id),p=(cible&&cible.closest(".panneau"))||panneaux[0];
+    panneaux.forEach(x=>{x.hidden=x!==p});
+    onglets.forEach(a=>{if(a.hash==="#"+p.id){a.setAttribute("aria-current","page");a.scrollIntoView({block:"nearest",inline:"center"})}else a.removeAttribute("aria-current")});
+    document.title=p===panneaux[0]?titre:p.dataset.titre+" | Clipothèque";
+    if(cible&&cible.tagName==="DETAILS")cible.open=true;
+    const dedans=cible&&cible!==p;
+    if(dedans)cible.scrollIntoView({behavior:"instant"});else scrollTo({top:0,behavior:"instant"});
+    if(focus){const t=dedans?cible.querySelector("summary")||cible:p.querySelector("h1,h2");if(!t.matches("a,button,summary,[tabindex]"))t.tabIndex=-1;t.focus({preventScroll:true})}
+  };
+  addEventListener("hashchange",()=>afficher(true));afficher(false);
+})();
 
 // démo : lecture automatique quand elle est visible, sauf si l'utilisateur limite les animations
 (function(){

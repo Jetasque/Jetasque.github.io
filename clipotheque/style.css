@@ -52,9 +52,6 @@ b{font-weight:600}
 .barre .conteneur{display:flex;align-items:center;gap:28px;height:64px}
 .marque{display:flex;align-items:center;gap:10px;font-weight:600;font-size:17px;text-decoration:none;letter-spacing:-.01em}
 .marque img{width:28px;height:28px;border-radius:7px}
-.barre .liens{display:flex;gap:26px;margin-left:auto}
-.barre .liens a{text-decoration:none;color:var(--mut);font-size:15px}
-.barre .liens a:hover{color:var(--encre)}
 
 /* héro */
 .hero{padding:72px 0 0}
@@ -182,7 +179,7 @@ nav:not(.barre) .liens a{text-decoration:none;color:var(--mut);font-size:15px}
 
 /* tablette */
 @media (max-width:960px){
-  .barre .liens,nav:not(.barre) .liens{display:none}
+  nav:not(.barre) .liens{display:none}
   .barre .btn,nav:not(.barre) .btn{margin-left:auto}
   .points{grid-template-columns:1fr;gap:28px}
   .split,.split.inverse{grid-template-columns:1fr;gap:28px}
@@ -245,4 +242,88 @@ nav:not(.barre) .liens a{text-decoration:none;color:var(--mut);font-size:15px}
   .pro{padding:72px 0;margin-top:96px}
   .pro-groupe{padding:24px}
   .offre{padding:24px}.offre.conseillee{padding:23px}
+}
+
+/* ---- onglets (2026-12) ---- */
+.onglets{display:flex;gap:4px;margin-left:auto;align-self:stretch}
+.onglets a{display:flex;align-items:center;padding:0 12px;text-decoration:none;color:var(--mut);font-size:15px;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.onglets a:hover{color:var(--encre)}
+.onglets a[aria-current=page]{color:var(--encre);font-weight:600;border-bottom-color:var(--accent)}
+.onglets a:focus-visible{outline-offset:-4px}
+.barre .btn{margin-left:12px}
+/* sans JS : tous les panneaux s'affichent ; avec JS : un seul */
+.a-onglets .panneau[hidden]{display:none}
+.a-onglets .panneau{min-height:calc(100dvh - 64px)}
+.a-onglets .panneau>section:first-child{padding-top:64px}
+.a-onglets .panneau>section+section,.a-onglets .hero+section{padding-top:112px}
+.a-onglets .pro{margin-top:0;padding:64px 0 72px}
+.a-onglets .faq{padding-bottom:16px}
+[tabindex="-1"]:focus{outline:none}
+@media (prefers-reduced-motion:no-preference){
+  .a-onglets .panneau:not([hidden]){animation:apparait .35s cubic-bezier(.16,1,.3,1)}
+  @keyframes apparait{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+}
+footer{margin-top:0}
+
+/* bandeau de fin de panneau : achat + onglet suivant */
+.suite{margin-top:96px;padding:28px 0;border-top:1px solid var(--ligne);border-bottom:1px solid var(--ligne);background:var(--surface)}
+.pro+.suite{margin-top:0}
+.suite .conteneur{display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap}
+.suite p{color:var(--mut)}.suite p b{color:var(--encre)}
+.suite-actions{display:flex;gap:12px;flex-wrap:wrap}
+.suite .btn .ic{font-size:16px}
+
+/* Installation */
+.install-windows{display:grid;grid-template-columns:5fr 6fr;gap:56px;align-items:start;margin-top:48px}
+.installation h3{display:flex;align-items:center;gap:10px;font-size:20px}
+.installation h3 .ic{font-size:24px;color:var(--accent-texte)}
+.etapes{list-style:none;padding:0;margin:20px 0 0;counter-reset:e}
+.etapes li{counter-increment:e;display:grid;grid-template-columns:32px 1fr;column-gap:14px;row-gap:2px;padding:14px 0}
+.etapes li::before{content:counter(e);grid-row:span 2;width:28px;height:28px;border-radius:999px;display:grid;place-items:center;background:var(--accent-doux);color:var(--accent-texte);font-weight:600;font-size:14px}
+.etapes li>span{color:var(--mut);font-size:15.5px}
+.etapes.compactes li{display:block;position:relative;padding:8px 0 8px 38px;color:var(--mut);font-size:15.5px}
+.etapes.compactes li::before{position:absolute;left:0;top:8px;width:24px;height:24px;font-size:13px}
+.etapes.compactes b{color:var(--encre)}
+.installation code{font-size:.92em}
+/* schéma SmartScreen (couleurs fixes : il imite l'écran Windows, quel que soit le thème) */
+.smartscreen{margin:0}
+.ss-fenetre{background:#1a5fb4;color:#fdfdfe;border-radius:var(--r-btn);padding:28px 28px 22px;box-shadow:var(--ombre);font-size:15px}
+.ss-titre{font-size:22px;font-weight:600;line-height:1.25;margin-bottom:12px}
+.ss-texte{opacity:.9;margin-bottom:12px}
+.ss-lien{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.ss-lien u{outline:2px solid #ffd43b;outline-offset:4px;border-radius:2px}
+.ss-boutons{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.25)}
+.ss-btn{padding:6px 14px;border:1px solid rgba(255,255,255,.7);font-size:14px}
+.ss-ok{outline:2px solid #ffd43b;outline-offset:3px}
+.ss-repere{width:24px;height:24px;flex:none;border-radius:999px;background:#ffd43b;color:#16151b;font-weight:600;font-size:13px;display:grid;place-items:center}
+.smartscreen figcaption{color:var(--mut);font-size:14px;margin-top:12px}
+.install-mac{margin-top:72px;padding-top:40px;border-top:1px solid var(--ligne)}
+.mac-cas{display:grid;grid-template-columns:1fr 1fr;gap:24px 56px;margin-top:16px;max-width:960px}
+.mac-version{font-weight:600;margin-top:8px}
+.install-une-fois{display:flex;gap:12px;align-items:flex-start;margin-top:56px;padding:18px 22px;border:1px solid var(--ligne);border-left:3px solid var(--accent);border-radius:var(--r-btn);background:var(--surface);max-width:880px;color:var(--mut);font-size:15.5px}
+.install-une-fois .ic{font-size:22px;color:var(--accent-texte);margin-top:1px}
+.install-une-fois b{color:var(--encre)}.install-une-fois a{color:var(--accent-texte)}
+
+@media (max-width:1100px){.onglets a{padding:0 9px;font-size:14.5px}}
+/* tablette et téléphone : les onglets passent sur une 2e ligne qui défile */
+@media (max-width:960px){
+  html{scroll-padding-top:124px}
+  .barre .conteneur{flex-wrap:wrap;height:auto;row-gap:0;padding-top:10px}
+  .barre .btn{margin-left:auto}
+  .onglets{order:3;width:100%;margin:6px 0 0;height:44px;overflow-x:auto;scrollbar-width:none;mask-image:linear-gradient(90deg,#000 88%,transparent)}
+  .onglets::-webkit-scrollbar{display:none}
+  .onglets a:first-child{padding-left:0}
+  .a-onglets .panneau{min-height:calc(100dvh - 108px)}
+  .install-windows{grid-template-columns:1fr;gap:32px}
+}
+@media (max-width:640px){
+  .a-onglets .panneau>section:first-child{padding-top:40px}
+  .a-onglets .panneau>section+section,.a-onglets .hero+section{padding-top:80px}
+  .a-onglets .pro{padding:40px 0 56px}
+  .suite{margin-top:64px}
+  .suite-actions,.suite-actions .btn{width:100%}
+  .suite-actions .btn{flex:1 1 100%}
+  .mac-cas{grid-template-columns:1fr}
+  .ss-fenetre{padding:22px 20px 18px}
+  .ss-titre{font-size:19px}
 }
