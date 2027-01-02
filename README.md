@@ -41,4 +41,4 @@ Mode d'emploi : `_docker/LISEZMOI.md`. Le dossier commence par `_` : GitHub Page
 
 ## Licence
 
-Tous droits réservés, voir `LICENSE`. La police Geist reste sous SIL Open Font License 1.1.
+Tous droits réservés, voir `LICENSE`. La police Inter reste sous SIL Open Font License 1.1.
