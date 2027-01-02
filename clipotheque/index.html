@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Clipothèque : du clip Twitch au TikTok sous-titré</title>
 <meta name="description" content="Application pour monteurs de streamers, sur Windows et Mac : clips et VODs Twitch triés, téléchargement en vertical 9:16, sous-titres par IA en local, emotes et GIF. Dès 4,99 € par mois ou 50 € à vie.">
-<meta name="theme-color" content="#f6f6f8" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#111015" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#28282a">
 <link rel="canonical" href="https://jetasque.github.io/clipotheque/">
 <meta property="og:title" content="Clipothèque : du clip Twitch au TikTok sous-titré">
 <meta property="og:description" content="Trouver, télécharger, passer en 9:16 et sous-titrer les clips de tes streamers, dans une seule appli. Dès 4,99 € par mois ou 50 € à vie.">
@@ -15,7 +14,7 @@
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/favicon.png">
-<link rel="preload" href="polices/geist-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="polices/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script src="config.js"></script>
 <script type="application/ld+json">
@@ -45,7 +44,7 @@
     </div>
   </div>
   <figure class="ecran hero-ecran">
-    <video id="demo" src="video/demo.mp4" poster="video/demo-affiche.jpg" width="1280" height="800" muted loop playsinline preload="none" controls aria-label="Démonstration : la liste des clips, le cadrage vertical 9:16 puis le Studio de sous-titres"></video>
+    <video id="demo" src="video/demo.mp4" poster="video/demo-affiche.jpg" width="1280" height="800" muted loop playsinline preload="none" controls aria-label="Démonstration : l'accueil, la liste des clips, le réglage du format vertical 9:16 puis le Studio et ses sous-titres"></video>
     <button class="lecture" type="button" hidden aria-label="Mettre la démo en pause"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M200,32H160a16,16,0,0,0-16,16V208a16,16,0,0,0,16,16h40a16,16,0,0,0,16-16V48A16,16,0,0,0,200,32Zm0,176H160V48h40ZM96,32H56A16,16,0,0,0,40,48V208a16,16,0,0,0,16,16H96a16,16,0,0,0,16-16V48A16,16,0,0,0,96,32Zm0,176H56V48H96Z"/></svg><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M232.4,114.49,88.32,26.35a16,16,0,0,0-16.2-.3A15.86,15.86,0,0,0,64,39.87V216.13A15.94,15.94,0,0,0,80,232a16.07,16.07,0,0,0,8.36-2.35L232.4,141.51a15.81,15.81,0,0,0,0-27ZM80,215.94V40l143.83,88Z"/></svg></button>
   </figure>
 </div></header>
@@ -54,23 +53,23 @@
   <h2 id="t-avap">Fini le jonglage entre cinq outils.</h2>
   <div class="comparaison">
     <div class="colonne avant">
-      <h3>Sans Clipothèque</h3>
-      <ul>
-        <li><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg>Chercher les clips un par un sur Twitch</li>
-        <li><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg>Les télécharger sur un site rempli de pubs</li>
-        <li><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg>Recadrer chaque clip à la main pour le vertical</li>
-        <li><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg>Taper les sous-titres, ou payer un service en ligne</li>
-        <li><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg>Tenir un tableur de ce qui est déjà monté</li>
+      <h3 class="titre-groupe">Sans Clipothèque</h3>
+      <ul class="groupe">
+        <li>Chercher les clips un par un sur Twitch</li>
+        <li>Les télécharger sur un site rempli de pubs</li>
+        <li>Recadrer chaque clip à la main pour le vertical</li>
+        <li>Taper les sous-titres, ou payer un service en ligne</li>
+        <li>Tenir un tableur de ce qui est déjà monté</li>
       </ul>
     </div>
     <div class="colonne avec">
-      <h3>Avec Clipothèque</h3>
-      <ul>
-        <li><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg>Tous les clips de la chaîne, triés par date ou par vues</li>
-        <li><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg>Un clic par clip, ou toute une sélection d'un coup</li>
-        <li><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg>Le cadrage facecam et jeu réglé une fois pour toutes</li>
-        <li><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg>Les sous-titres générés par IA, sur ton ordinateur</li>
-        <li><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg>Chaque clip en couleur&nbsp;: téléchargé, en cours, monté</li>
+      <h3 class="titre-groupe">Avec Clipothèque</h3>
+      <ul class="groupe">
+        <li>Tous les clips de la chaîne, triés par date ou par vues</li>
+        <li>Un clic par clip, ou toute une sélection d'un coup</li>
+        <li>Le cadrage facecam et jeu réglé une fois pour toutes</li>
+        <li>Les sous-titres générés par IA, sur ton ordinateur</li>
+        <li>Chaque clip suivi&nbsp;: à monter, en montage, utilisé</li>
       </ul>
     </div>
   </div>
@@ -79,7 +78,7 @@
 
 <aside class="suite" aria-label="Passer à l'achat"><div class="conteneur">
   <p><b>Dès 4,99&nbsp;€ par mois</b> ou 50&nbsp;€ à vie. Remboursé sous 14&nbsp;jours.</p>
-  <div class="suite-actions"><a class="btn sec" href="#fonctionnalites">Suivant&nbsp;: fonctionnalités<svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></a><a class="btn pri" href="#prix">Acheter</a></div>
+  <div class="suite-actions"><a class="btn sec" href="#fonctionnalites">Suivant&nbsp;: fonctionnalités</a><a class="btn pri" href="#prix">Acheter</a></div>
 </div></aside>
 </div>
 
@@ -87,14 +86,14 @@
 <section class="studio" aria-labelledby="t-studio"><div class="conteneur">
   <h2 id="t-studio">Sous-titres, emotes et GIF, sans ouvrir de logiciel de montage.</h2>
   <p class="texte-section">Le Studio transcrit le clip, te laisse corriger sur une timeline et exporte une vidéo prête à publier. Il retient tes réglages, pour que le clip suivant parte déjà au bon format.</p>
-  <figure class="ecran"><img src="img/capture-studio.jpg" alt="Le Studio : sous-titres jaunes incrustés, emote et texte MDR sur la vidéo, timeline des sous-titres en bas" width="1440" height="900" loading="lazy"></figure>
+  <figure class="ecran"><img src="img/capture-studio.jpg" alt="Le Studio : sous-titres incrustés sur la vidéo, emote posée au-dessus, liste des sous-titres à droite et timeline en bas" width="1920" height="1200" loading="lazy"></figure>
   <ul class="points">
-    <li><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,48H32A16,16,0,0,0,16,64V192a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V64A16,16,0,0,0,224,48Zm0,144H32V64H224V192ZM48,136a8,8,0,0,1,8-8H72a8,8,0,0,1,0,16H56A8,8,0,0,1,48,136Zm160,0a8,8,0,0,1-8,8H104a8,8,0,0,1,0-16h96A8,8,0,0,1,208,136Zm-48,32a8,8,0,0,1-8,8H56a8,8,0,0,1,0-16h96A8,8,0,0,1,160,168Zm48,0a8,8,0,0,1-8,8H184a8,8,0,0,1,0-16h16A8,8,0,0,1,208,168Z"/></svg><div><b>Sous-titres par IA, en local</b><span>Whisper tourne sur ton ordinateur&nbsp;: rien n'est envoyé en ligne. Censure des insultes en option.</span></div></li>
-    <li><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216ZM80,108a12,12,0,1,1,12,12A12,12,0,0,1,80,108Zm104,0a8,8,0,0,1-8,8H152a8,8,0,0,1,0-16h24A8,8,0,0,1,184,108Zm-9.08,48c-10.29,17.79-27.39,28-46.92,28s-36.63-10.2-46.93-28a8,8,0,1,1,13.86-8c7.46,12.91,19.2,20,33.07,20s25.61-7.1,33.08-20a8,8,0,1,1,13.84,8Z"/></svg><div><b>Emotes de la chaîne</b><span>Twitch, 7TV, BTTV et FFZ récupérées en un clic, avec tes GIF et logos.</span></div></li>
-    <li><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M216,112v96a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V112A16,16,0,0,1,56,96H80a8,8,0,0,1,0,16H56v96H200V112H176a8,8,0,0,1,0-16h24A16,16,0,0,1,216,112ZM93.66,69.66,120,43.31V136a8,8,0,0,0,16,0V43.31l26.34,26.35a8,8,0,0,0,11.32-11.32l-40-40a8,8,0,0,0-11.32,0l-40,40A8,8,0,0,0,93.66,69.66Z"/></svg><div><b>Export MP4 et .srt</b><span>Vidéo finie, ou sous-titres à reprendre dans DaVinci Resolve ou Premiere.</span></div></li>
-    <li><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M232,48H160a40,40,0,0,0-32,16A40,40,0,0,0,96,48H24a8,8,0,0,0-8,8V200a8,8,0,0,0,8,8H96a24,24,0,0,1,24,24,8,8,0,0,0,16,0,24,24,0,0,1,24-24h72a8,8,0,0,0,8-8V56A8,8,0,0,0,232,48ZM96,192H32V64H96a24,24,0,0,1,24,24V200A39.81,39.81,0,0,0,96,192Zm128,0H160a39.81,39.81,0,0,0-24,8V88a24,24,0,0,1,24-24h64ZM160,88h40a8,8,0,0,1,0,16H160a8,8,0,0,1,0-16Zm48,40a8,8,0,0,1-8,8H160a8,8,0,0,1,0-16h40A8,8,0,0,1,208,128Zm0,32a8,8,0,0,1-8,8H160a8,8,0,0,1,0-16h40A8,8,0,0,1,208,160Z"/></svg><div><b>Banque de mots par streamer</b><span>L'IA écrit juste son pseudo, sa communauté et son jargon. « Analyser une rediffusion » propose les noms qui reviennent.</span></div></li>
-    <li><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M230.91,172A8,8,0,0,1,228,182.91l-96,56a8,8,0,0,1-8.06,0l-96-56A8,8,0,0,1,36,169.09l92,53.65,92-53.65A8,8,0,0,1,230.91,172ZM220,121.09l-92,53.65L36,121.09A8,8,0,0,0,28,134.91l96,56a8,8,0,0,0,8.06,0l96-56A8,8,0,1,0,220,121.09ZM24,80a8,8,0,0,1,4-6.91l96-56a8,8,0,0,1,8.06,0l96,56a8,8,0,0,1,0,13.82l-96,56a8,8,0,0,1-8.06,0l-96-56A8,8,0,0,1,24,80Zm23.88,0L128,126.74,208.12,80,128,33.26Z"/></svg><div><b>Réglages et templates</b><span>Position et style des sous-titres repris d'un clip à l'autre. Un template par streamer, avec son intro et son outro.</span></div></li>
-    <li><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,16V158.75l-26.07-26.06a16,16,0,0,0-22.63,0l-20,20-44-44a16,16,0,0,0-22.62,0L40,149.37V56ZM40,172l52-52,80,80H40Zm176,28H194.63l-36-36,20-20L216,181.38V200ZM144,100a12,12,0,1,1,12,12A12,12,0,0,1,144,100Z"/></svg><div><b>Miniature en un clic</b><span>Une image du clip, sans sous-titres, prête pour TikTok ou YouTube.</span></div></li>
+    <li><div><b>Sous-titres par IA, en local</b><span>Whisper tourne sur ton ordinateur&nbsp;: rien n'est envoyé en ligne. Censure des insultes en option.</span></div></li>
+    <li><div><b>Emotes de la chaîne</b><span>Twitch, 7TV, BTTV et FFZ récupérées en un clic, avec tes GIF et logos.</span></div></li>
+    <li><div><b>Export MP4 et .srt</b><span>Vidéo finie, ou sous-titres à reprendre dans DaVinci Resolve ou Premiere.</span></div></li>
+    <li><div><b>Banque de mots par streamer</b><span>L'IA écrit juste son pseudo, sa communauté et son jargon. « Analyser une rediffusion » propose les noms qui reviennent.</span></div></li>
+    <li><div><b>Réglages et templates</b><span>Position et style des sous-titres repris d'un clip à l'autre. Un template par streamer, avec son intro et son outro.</span></div></li>
+    <li><div><b>Miniature en un clic</b><span>Une image du clip, sans sous-titres, prête pour TikTok ou YouTube.</span></div></li>
   </ul>
 </div></section>
 
@@ -105,31 +104,39 @@
       <p>Tu places les deux cadres une seule fois, sur une image de tes propres clips. Ensuite, chaque téléchargement arrive en 9:16, prêt pour TikTok, Reels et Shorts.</p>
       <p class="discret">Un format par jeu ou par streamer&nbsp;: Just Chatting, FPS, cam en bas…</p>
     </div>
-    <figure class="ecran"><img src="img/capture-vertical.jpg" alt="Réglage du format vertical : cadre du jeu en vert, cadre de la caméra en violet, aperçu 9:16 à droite" width="1440" height="900" loading="lazy"></figure>
+    <figure class="ecran"><img src="img/capture-vertical.jpg" alt="Formats verticaux 9:16 : cadre du jeu en vert, cadre de la caméra en violet, aperçu du résultat à droite" width="1920" height="1200" loading="lazy"></figure>
   </div>
   <div class="split inverse">
     <div class="split-texte">
       <h2>Un jeu trop clair&nbsp;? Assombris-le.</h2>
       <p>Luminosité, contraste et saturation, sur toute l'image ou seulement sur le jeu pour ne pas toucher à la facecam. Un zoom cache aussi les sous-titres Twitch d'origine.</p>
     </div>
-    <figure class="ecran"><img src="img/capture-image.jpg" alt="Onglet Image du Studio : préréglages Assombrir un peu, Assombrir beaucoup, curseurs de luminosité et contraste" width="1440" height="900" loading="lazy"></figure>
+    <figure class="ecran"><img src="img/capture-image.jpg" alt="Onglet Image du Studio : préréglages Assombrir un peu, Assombrir beaucoup, Plus de peps, curseurs de luminosité, contraste et saturation" width="1920" height="1200" loading="lazy"></figure>
+  </div>
+  <div class="split">
+    <div class="split-texte">
+      <h2>Tu sais toujours où tu en es.</h2>
+      <p>L'accueil compte les clips à télécharger, à monter, en montage et déjà utilisés. Le montage en cours t'attend en haut, avec les plus vus de la semaine juste dessous.</p>
+    </div>
+    <figure class="ecran"><img src="img/capture-accueil.jpg" alt="Accueil de Clipothèque : compteurs À télécharger, À monter, En montage et Utilisés, montage à reprendre, clips les plus vus de la semaine" width="1920" height="1200" loading="lazy"></figure>
   </div>
 </div></section>
 
 <section class="aussi" aria-labelledby="t-aussi"><div class="conteneur">
   <h2 id="t-aussi">Et tout ce qui fait gagner du temps au quotidien.</h2>
+  <figure class="ecran capture-clips"><img src="img/capture-clips.jpg" alt="Page Clips : les clips de la chaîne en grille avec vues et durée, filtres par période et bouton Télécharger sous chaque clip" width="1920" height="1200" loading="lazy"></figure>
   <ul class="grille-aussi">
-    <li><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40ZM40,88h80v80H40Zm96-16V56h32V72Zm-16,0H88V56h32Zm0,112v16H88V184Zm16,0h32v16H136Zm0-16V88h80v80Zm80-96H184V56h32ZM72,56V72H40V56ZM40,184H72v16H40Zm176,16H184V184h32v16Z"/></svg><b>VODs et extraits</b><span>Une rediff entière ou juste un passage, avec des raccourcis vers les moments clippés.</span></li>
-    <li><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M117.25,157.92a60,60,0,1,0-66.5,0A95.83,95.83,0,0,0,3.53,195.63a8,8,0,1,0,13.4,8.74,80,80,0,0,1,134.14,0,8,8,0,0,0,13.4-8.74A95.83,95.83,0,0,0,117.25,157.92ZM40,108a44,44,0,1,1,44,44A44.05,44.05,0,0,1,40,108Zm210.14,98.7a8,8,0,0,1-11.07-2.33A79.83,79.83,0,0,0,172,168a8,8,0,0,1,0-16,44,44,0,1,0-16.34-84.87,8,8,0,1,1-5.94-14.85,60,60,0,0,1,55.53,105.64,95.83,95.83,0,0,1,47.22,37.71A8,8,0,0,1,250.14,206.7Z"/></svg><b>Plusieurs streamers</b><span>Un dossier rangé par streamer. Tu passes de l'un à l'autre en un clic.</span></li>
-    <li><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,128a8,8,0,0,1-8,8H128a8,8,0,0,1,0-16h88A8,8,0,0,1,224,128ZM128,72h88a8,8,0,0,0,0-16H128a8,8,0,0,0,0,16Zm88,112H128a8,8,0,0,0,0,16h88a8,8,0,0,0,0-16ZM82.34,42.34,56,68.69,45.66,58.34A8,8,0,0,0,34.34,69.66l16,16a8,8,0,0,0,11.32,0l32-32A8,8,0,0,0,82.34,42.34Zm0,64L56,132.69,45.66,122.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32,0l32-32a8,8,0,0,0-11.32-11.32Zm0,64L56,196.69,45.66,186.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32,0l32-32a8,8,0,0,0-11.32-11.32Z"/></svg><b>Suivi du montage</b><span>Gris clair téléchargé, bleu en cours, vert monté&nbsp;: tu sais toujours où tu en es, même après une pause.</span></li>
-    <li><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M136,80v43.47l36.12,21.67a8,8,0,0,1-8.24,13.72l-40-24A8,8,0,0,1,120,128V80a8,8,0,0,1,16,0Zm88-24a8,8,0,0,0-8,8V82c-6.35-7.36-12.83-14.45-20.12-21.83a96,96,0,1,0-2,137.7,8,8,0,0,0-11-11.64A80,80,0,1,1,184.54,71.4C192.68,79.64,199.81,87.58,207,96H184a8,8,0,0,0,0,16h40a8,8,0,0,0,8-8V64A8,8,0,0,0,224,56Z"/></svg><b>Toujours à jour</b><span>Chaque nouvelle version s'installe en un clic, et l'appli te montre ce qui a changé.</span></li>
+    <li><b>VODs et extraits</b><span>Une rediff entière ou juste un passage, avec des raccourcis vers les moments clippés.</span></li>
+    <li><b>Plusieurs streamers</b><span>Un dossier rangé par streamer. Tu passes de l'un à l'autre en un clic.</span></li>
+    <li><b>Suivi du montage</b><span>À monter, en montage, utilisé&nbsp;: chaque clip garde son état, même après une pause ou un montage fait dans un autre logiciel.</span></li>
+    <li><b>Toujours à jour</b><span>Chaque nouvelle version s'installe en un clic, et l'appli te montre ce qui a changé.</span></li>
   </ul>
 </div></section>
 
 
 <aside class="suite" aria-label="Passer à l'achat"><div class="conteneur">
   <p><b>Dès 4,99&nbsp;€ par mois</b> ou 50&nbsp;€ à vie. Remboursé sous 14&nbsp;jours.</p>
-  <div class="suite-actions"><a class="btn sec" href="#pro">Suivant&nbsp;: Pro<svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></a><a class="btn pri" href="#prix">Acheter</a></div>
+  <div class="suite-actions"><a class="btn sec" href="#pro">Suivant&nbsp;: Pro</a><a class="btn pri" href="#prix">Acheter</a></div>
 </div></aside>
 </div>
 
@@ -138,23 +145,24 @@
   <p class="surtitre">Clipothèque Pro</p>
   <h2 id="t-pro">Les clips de la soirée deviennent des shorts, sans toi.</h2>
   <p class="texte-section">L'onglet Auto surveille tes streamers, repère les clips qui montent et prépare les shorts. Tu valides, tu publies.</p>
+  <figure class="ecran"><img src="img/capture-auto.jpg" alt="Onglet Shorts auto : shorts verticaux prêts à publier, avec leur titre incrusté, leurs vues et un bouton Publier" width="1920" height="1200" loading="lazy"></figure>
   <div class="pro-groupes">
     <div class="pro-groupe">
-      <h3>Déjà dans l'appli</h3>
-      <ul class="liste-pro deux">
-      <li><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M247.31,124.76c-.35-.79-8.82-19.58-27.65-38.41C194.57,61.26,162.88,48,128,48S61.43,61.26,36.34,86.35C17.51,105.18,9,124,8.69,124.76a8,8,0,0,0,0,6.5c.35.79,8.82,19.57,27.65,38.4C61.43,194.74,93.12,208,128,208s66.57-13.26,91.66-38.34c18.83-18.83,27.3-37.61,27.65-38.4A8,8,0,0,0,247.31,124.76ZM128,192c-30.78,0-57.67-11.19-79.93-33.25A133.47,133.47,0,0,1,25,128,133.33,133.33,0,0,1,48.07,97.25C70.33,75.19,97.22,64,128,64s57.67,11.19,79.93,33.25A133.46,133.46,0,0,1,231.05,128C223.84,141.46,192.43,192,128,192Zm0-112a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Z"/></svg><div><b>Veille des chaînes</b><span>Active « Surveiller » sur un streamer&nbsp;: ses nouveaux clips arrivent tout seuls pendant le live.</span></div></li>
-      <li><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M240,56v64a8,8,0,0,1-16,0V75.31l-82.34,82.35a8,8,0,0,1-11.32,0L96,123.31,29.66,189.66a8,8,0,0,1-11.32-11.32l72-72a8,8,0,0,1,11.32,0L136,140.69,212.69,64H168a8,8,0,0,1,0-16h64A8,8,0,0,1,240,56Z"/></svg><div><b>Les clips qui montent</b><span>Triés par vues par heure, pour repérer tout de suite celui qui décolle.</span></div></li>
-      <li><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M233.54,142.23a8,8,0,0,0-8-2,88.08,88.08,0,0,1-109.8-109.8,8,8,0,0,0-10-10,104.84,104.84,0,0,0-52.91,37A104,104,0,0,0,136,224a103.09,103.09,0,0,0,62.52-20.88,104.84,104.84,0,0,0,37-52.91A8,8,0,0,0,233.54,142.23ZM188.9,190.34A88,88,0,0,1,65.66,67.11a89,89,0,0,1,31.4-26A106,106,0,0,0,96,56,104.11,104.11,0,0,0,200,160a106,106,0,0,0,14.92-1.06A89,89,0,0,1,188.9,190.34Z"/></svg><div><b>Tourne en fond</b><span>Ferme la fenêtre&nbsp;: Clipothèque continue de surveiller depuis l'icône près de l'horloge.</span></div></li>
-      <li><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M48,64a8,8,0,0,1,8-8H72V40a8,8,0,0,1,16,0V56h16a8,8,0,0,1,0,16H88V88a8,8,0,0,1-16,0V72H56A8,8,0,0,1,48,64ZM184,192h-8v-8a8,8,0,0,0-16,0v8h-8a8,8,0,0,0,0,16h8v8a8,8,0,0,0,16,0v-8h8a8,8,0,0,0,0-16Zm56-48H224V128a8,8,0,0,0-16,0v16H192a8,8,0,0,0,0,16h16v16a8,8,0,0,0,16,0V160h16a8,8,0,0,0,0-16ZM219.31,80,80,219.31a16,16,0,0,1-22.62,0L36.68,198.63a16,16,0,0,1,0-22.63L176,36.69a16,16,0,0,1,22.63,0l20.68,20.68A16,16,0,0,1,219.31,80Zm-54.63,32L144,91.31l-96,96L68.68,208ZM208,68.69,187.31,48l-32,32L176,100.69Z"/></svg><div><b>Short prêt tout seul</b><span>Chaque nouveau clip devient un short vertical sous-titré, avec le template du streamer. Une notification prévient quand il est prêt.</span></div></li>
-      <li><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M157.73,113.13A8,8,0,0,1,159.82,102L227.48,55.7a8,8,0,0,1,9,13.21l-67.67,46.3a7.92,7.92,0,0,1-4.51,1.4A8,8,0,0,1,157.73,113.13Zm80.87,85.09a8,8,0,0,1-11.12,2.08L136,137.7,93.49,166.78a36,36,0,1,1-9-13.19L121.83,128,84.44,102.41a35.86,35.86,0,1,1,9-13.19l143,97.87A8,8,0,0,1,238.6,198.22ZM80,180a20,20,0,1,0-5.86,14.14A19.85,19.85,0,0,0,80,180ZM74.14,90.13a20,20,0,1,0-28.28,0A19.85,19.85,0,0,0,74.14,90.13Z"/></svg><div><b>Coupe des blancs</b><span>Les passages muets sautent (3 à 12&nbsp;s, réglable), sans toucher aux cris ni à la musique du jeu.</span></div></li>
-      <li><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,48H32A16,16,0,0,0,16,64V192a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V64A16,16,0,0,0,224,48Zm0,144H32V64H224V192ZM48,136a8,8,0,0,1,8-8H72a8,8,0,0,1,0,16H56A8,8,0,0,1,48,136Zm160,0a8,8,0,0,1-8,8H104a8,8,0,0,1,0-16h96A8,8,0,0,1,208,136Zm-48,32a8,8,0,0,1-8,8H56a8,8,0,0,1,0-16h96A8,8,0,0,1,160,168Zm48,0a8,8,0,0,1-8,8H184a8,8,0,0,1,0-16h16A8,8,0,0,1,208,168Z"/></svg><div><b>Sous-titres mot à mot</b><span>Le mot prononcé s'allume ou grossit, avec le titre du clip en haut.</span></div></li>
+      <h3 class="titre-groupe">Déjà dans l'appli</h3>
+      <ul class="liste-pro deux groupe">
+      <li><div><b>Veille des chaînes</b><span>Active « Surveiller » sur un streamer&nbsp;: ses nouveaux clips arrivent tout seuls pendant le live.</span></div></li>
+      <li><div><b>Les clips qui montent</b><span>Triés par vues par heure, pour repérer tout de suite celui qui décolle.</span></div></li>
+      <li><div><b>Tourne en fond</b><span>Ferme la fenêtre&nbsp;: Clipothèque continue de surveiller depuis l'icône près de l'horloge.</span></div></li>
+      <li><div><b>Short prêt tout seul</b><span>Chaque nouveau clip devient un short vertical sous-titré, avec le template du streamer. Une notification prévient quand il est prêt.</span></div></li>
+      <li><div><b>Coupe des blancs</b><span>Les passages muets sautent (3 à 12&nbsp;s, réglable), sans toucher aux cris ni à la musique du jeu.</span></div></li>
+      <li><div><b>Sous-titres mot à mot</b><span>Le mot prononcé s'allume ou grossit, avec le titre du clip en haut.</span></div></li>
       </ul>
     </div>
     <div class="pro-groupe bientot">
-      <h3>Ensuite <span class="etiquette">Bientôt</span></h3>
-      <ul class="liste-pro">
-      <li><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,88H175.4l8.47-46.57a8,8,0,0,0-15.74-2.86l-9,49.43H111.4l8.47-46.57a8,8,0,0,0-15.74-2.86L95.14,88H48a8,8,0,0,0,0,16H92.23L83.5,152H32a8,8,0,0,0,0,16H80.6l-8.47,46.57a8,8,0,0,0,6.44,9.3A7.79,7.79,0,0,0,80,224a8,8,0,0,0,7.86-6.57l9-49.43H144.6l-8.47,46.57a8,8,0,0,0,6.44,9.3A7.79,7.79,0,0,0,144,224a8,8,0,0,0,7.86-6.57l9-49.43H208a8,8,0,0,0,0-16H163.77l8.73-48H224a8,8,0,0,0,0-16Zm-76.5,64H99.77l8.73-48h47.73Z"/></svg><div><b>Kit de publication</b><span>Titre, hashtags et crédit du clippeur proposés, prêts à copier.</span></div></li>
-      <li><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M216,112v96a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V112A16,16,0,0,1,56,96H80a8,8,0,0,1,0,16H56v96H200V112H176a8,8,0,0,1,0-16h24A16,16,0,0,1,216,112ZM93.66,69.66,120,43.31V136a8,8,0,0,0,16,0V43.31l26.34,26.35a8,8,0,0,0,11.32-11.32l-40-40a8,8,0,0,0-11.32,0l-40,40A8,8,0,0,0,93.66,69.66Z"/></svg><div><b>Partage assisté</b><span>Envoi du short vers TikTok, Shorts et Reels depuis l'appli.</span></div></li>
+      <h3 class="titre-groupe">Ensuite <span class="etiquette">Bientôt</span></h3>
+      <ul class="liste-pro groupe">
+      <li><div><b>Kit de publication</b><span>Titre, hashtags et crédit du clippeur proposés, prêts à copier.</span></div></li>
+      <li><div><b>Partage assisté</b><span>Envoi du short vers TikTok, Shorts et Reels depuis l'appli.</span></div></li>
       </ul>
     </div>
   </div>
@@ -186,46 +194,46 @@
       <p class="note f-m">Sans engagement, résiliable à tout moment.</p>
       <p class="note f-v">Moins cher que 11 mois d'abonnement.</p>
       <ul>
-        <li><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg><span>Clips et VODs Twitch, triés par vues ou par date</span></li>
-        <li><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg><span>Vertical 9:16 et Studio complet</span></li>
-        <li><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg><span>Sous-titres par IA sur ton ordinateur</span></li>
-        <li><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg><span>3 ordinateurs, streamers illimités</span></li>
+        <li><span>Clips et VODs Twitch, triés par vues ou par date</span></li>
+        <li><span>Vertical 9:16 et Studio complet</span></li>
+        <li><span>Sous-titres par IA sur ton ordinateur</span></li>
+        <li><span>3 ordinateurs, streamers illimités</span></li>
       </ul>
       <a class="btn sec f-m" data-achat="mensuel" href="https://buy.stripe.com/3cIcN5am81G12KOdjoaMU04" target="_blank" rel="noopener noreferrer">Choisir le mensuel<span class="evitement-lecteur"> (nouvel onglet)</span></a>
       <a class="btn sec f-v" data-achat="vie" href="https://buy.stripe.com/bJe28rcugfwR99ccfkaMU05" target="_blank" rel="noopener noreferrer">Choisir l'offre à vie<span class="evitement-lecteur"> (nouvel onglet)</span></a>
     </div>
     <div class="offre conseillee">
-      <h3>Clipothèque Pro</h3>
+      <h3>Clipothèque Pro<span class="conseil">Tout automatique</span></h3>
       <p class="accroche">Tout Clipothèque, plus l'onglet Auto.</p>
       <p class="montant f-m">9,99 €<small> par mois</small></p>
       <p class="montant f-v">89 €<small> une seule fois</small></p>
       <p class="note f-m">Sans engagement, résiliable à tout moment.</p>
       <p class="note f-v">Déjà client à vie&nbsp;? 40&nbsp;€ de réduction.</p>
       <ul>
-        <li><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg><span>Tout Clipothèque</span></li>
-        <li><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg><span>Veille des chaînes et clips qui montent</span></li>
-        <li><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg><span>Surveillance en fond, fenêtre fermée</span></li>
-        <li><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg><span>Shorts préparés tout seuls, blancs coupés</span></li>
+        <li><span>Tout Clipothèque</span></li>
+        <li><span>Veille des chaînes et clips qui montent</span></li>
+        <li><span>Surveillance en fond, fenêtre fermée</span></li>
+        <li><span>Shorts préparés tout seuls, blancs coupés</span></li>
       </ul>
       <a class="btn pri f-m" data-achat="pro_mensuel" href="https://buy.stripe.com/14A9ATbqc1G1fxAgvAaMU06" target="_blank" rel="noopener noreferrer">Choisir Pro mensuel<span class="evitement-lecteur"> (nouvel onglet)</span></a>
       <a class="btn pri f-v" data-achat="pro_vie" href="https://buy.stripe.com/dRmdR9dyk0BXetw0wCaMU07" target="_blank" rel="noopener noreferrer">Choisir Pro à vie<span class="evitement-lecteur"> (nouvel onglet)</span></a>
     </div>
   </div>
   <div class="avant-install" role="note" aria-labelledby="t-avant-install">
-    <svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M120,136V96a8,8,0,0,1,16,0v40a8,8,0,0,1-16,0Zm8,48a12,12,0,1,0-12-12A12,12,0,0,0,128,184ZM224,56v56c0,52.72-25.52,84.67-46.93,102.19-23.06,18.86-46,25.27-47,25.53a8,8,0,0,1-4.2,0c-1-.26-23.91-6.67-47-25.53C57.52,196.67,32,164.72,32,112V56A16,16,0,0,1,48,40H208A16,16,0,0,1,224,56Zm-16,0L48,56l0,56c0,37.3,13.82,67.51,41.07,89.81A128.25,128.25,0,0,0,128,223.62a129.3,129.3,0,0,0,39.41-22.2C194.34,179.16,208,149.07,208,112Z"/></svg>
+    
     <div>
       <p id="t-avant-install"><b>À l'installation, Windows affiche «&nbsp;Windows a protégé votre ordinateur&nbsp;». C'est prévu.</b></p>
       <p>Clique sur <b>Informations complémentaires</b>, puis sur <b>Exécuter quand même</b>. Une seule fois&nbsp;: les mises à jour ne redemandent rien. <a href="#installation">Voir l'installation pas à pas</a></p>
     </div>
   </div>
   <ul class="garanties">
-    <li><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M232,144a64.07,64.07,0,0,1-64,64H80a8,8,0,0,1,0-16h88a48,48,0,0,0,0-96H51.31l34.35,34.34a8,8,0,0,1-11.32,11.32l-48-48a8,8,0,0,1,0-11.32l48-48A8,8,0,0,1,85.66,45.66L51.31,80H168A64.07,64.07,0,0,1,232,144Z"/></svg>Remboursé sous 14 jours</li>
-    <li><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M208,80H176V56a48,48,0,0,0-96,0V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80ZM96,56a32,32,0,0,1,64,0V80H96ZM208,208H48V96H208V208Z"/></svg>Carte bancaire ou PayPal</li>
-    <li><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M216.57,39.43A80,80,0,0,0,83.91,120.78L28.69,176A15.86,15.86,0,0,0,24,187.31V216a16,16,0,0,0,16,16H72a8,8,0,0,0,8-8V208H96a8,8,0,0,0,8-8V184h16a8,8,0,0,0,5.66-2.34l9.56-9.57A79.73,79.73,0,0,0,160,176h.1A80,80,0,0,0,216.57,39.43ZM224,98.1c-1.09,34.09-29.75,61.86-63.89,61.9H160a63.7,63.7,0,0,1-23.65-4.51,8,8,0,0,0-8.84,1.68L116.69,168H96a8,8,0,0,0-8,8v16H72a8,8,0,0,0-8,8v16H40V187.31l58.83-58.82a8,8,0,0,0,1.68-8.84A63.72,63.72,0,0,1,96,95.92c0-34.14,27.81-62.8,61.9-63.89A64,64,0,0,1,224,98.1ZM192,76a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z"/></svg>Clé de licence par e-mail</li>
+    <li>Remboursé sous 14 jours</li>
+    <li>Carte bancaire ou PayPal</li>
+    <li>Clé de licence par e-mail</li>
   </ul>
   <div class="config">
-    <p><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M208,136H128a8,8,0,0,0-8,8v57.45a8,8,0,0,0,6.57,7.88l80,14.54A7.61,7.61,0,0,0,208,224a8,8,0,0,0,8-8V144A8,8,0,0,0,208,136Zm-8,70.41-64-11.63V152h64ZM96,136H32a8,8,0,0,0-8,8v40a8,8,0,0,0,6.57,7.87l64,11.64a8.54,8.54,0,0,0,1.43.13,8,8,0,0,0,8-8V144A8,8,0,0,0,96,136Zm-8,50.05-48-8.73V152H88ZM213.13,33.86a8,8,0,0,0-6.56-1.73l-80,14.55A8,8,0,0,0,120,54.55V112a8,8,0,0,0,8,8h80a8,8,0,0,0,8-8V40A8,8,0,0,0,213.13,33.86ZM200,104H136V61.22l64-11.63ZM101.13,54.22a8,8,0,0,0-6.56-1.73l-64,11.64A8,8,0,0,0,24,72v40a8,8,0,0,0,8,8H96a8,8,0,0,0,8-8V60.36A8,8,0,0,0,101.13,54.22ZM88,104H40V78.68L88,70Z"/></svg><span><b>Windows</b> 10 ou 11, 64 bits</span></p>
-    <p><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M223.3,169.59a8.07,8.07,0,0,0-2.8-3.4C203.53,154.53,200,134.64,200,120c0-17.67,13.47-33.06,21.5-40.67a8,8,0,0,0,0-11.62C208.82,55.74,187.82,48,168,48a72.2,72.2,0,0,0-40,12.13,71.56,71.56,0,0,0-90.71,9.09A74.63,74.63,0,0,0,16,123.4a127.06,127.06,0,0,0,40.14,89.73A39.8,39.8,0,0,0,83.59,224h87.68a39.84,39.84,0,0,0,29.12-12.57,125,125,0,0,0,17.82-24.6C225.23,174,224.33,172,223.3,169.59Zm-34.63,30.94a23.76,23.76,0,0,1-17.4,7.47H83.59a23.82,23.82,0,0,1-16.44-6.51A111.14,111.14,0,0,1,32,123,58.5,58.5,0,0,1,48.65,80.47,54.81,54.81,0,0,1,88,64h.78A55.45,55.45,0,0,1,123,76.28a8,8,0,0,0,10,0A55.44,55.44,0,0,1,168,64a70.64,70.64,0,0,1,36,10.35c-13,14.52-20,30.47-20,45.65,0,23.77,7.64,42.73,22.18,55.3A105.82,105.82,0,0,1,188.67,200.53ZM128.23,30A40,40,0,0,1,167,0h1a8,8,0,0,1,0,16h-1a24,24,0,0,0-23.24,18,8,8,0,1,1-15.5-4Z"/></svg><span><b>Mac</b> à puce Apple (M1 et suivants), macOS 14 ou plus récent</span></p>
+    <h3 class="titre-groupe">Configuration</h3>
+    <div class="groupe"><p class="ligne"><span><b>Windows</b> 10 ou 11, 64 bits</span></p><p class="ligne"><span><b>Mac</b> à puce Apple (M1 et suivants), macOS 14 ou plus récent</span></p></div>
     <p class="discret">Pour les sous-titres par IA&nbsp;: 8 Go de mémoire conseillés et environ 550 Mo pour le modèle, téléchargé une seule fois.</p>
   </div>
 </div></section>
@@ -233,7 +241,7 @@
 
 <aside class="suite" aria-label="Suite"><div class="conteneur">
   <p>Déjà acheté&nbsp;? Voici comment installer Clipothèque sans te bloquer sur l'avertissement de Windows.</p>
-  <div class="suite-actions"><a class="btn sec" href="#installation">Suivant&nbsp;: installation<svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></a></div>
+  <div class="suite-actions"><a class="btn sec" href="#installation">Suivant&nbsp;: installation</a></div>
 </div></aside>
 </div>
 
@@ -244,7 +252,7 @@
 
   <div class="install-windows">
     <div>
-      <h3><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M208,136H128a8,8,0,0,0-8,8v57.45a8,8,0,0,0,6.57,7.88l80,14.54A7.61,7.61,0,0,0,208,224a8,8,0,0,0,8-8V144A8,8,0,0,0,208,136Zm-8,70.41-64-11.63V152h64ZM96,136H32a8,8,0,0,0-8,8v40a8,8,0,0,0,6.57,7.87l64,11.64a8.54,8.54,0,0,0,1.43.13,8,8,0,0,0,8-8V144A8,8,0,0,0,96,136Zm-8,50.05-48-8.73V152H88ZM213.13,33.86a8,8,0,0,0-6.56-1.73l-80,14.55A8,8,0,0,0,120,54.55V112a8,8,0,0,0,8,8h80a8,8,0,0,0,8-8V40A8,8,0,0,0,213.13,33.86ZM200,104H136V61.22l64-11.63ZM101.13,54.22a8,8,0,0,0-6.56-1.73l-64,11.64A8,8,0,0,0,24,72v40a8,8,0,0,0,8,8H96a8,8,0,0,0,8-8V60.36A8,8,0,0,0,101.13,54.22ZM88,104H40V78.68L88,70Z"/></svg>Sur Windows</h3>
+      <h3>Sur Windows</h3>
       <ol class="etapes">
         <li><b>Lance <code>Clipotheque-Setup</code></b><span>Télécharge-le uniquement depuis le lien de ton <span class="insecable">e-mail</span> d'achat.</span></li>
         <li><b>Clique sur «&nbsp;Informations complémentaires&nbsp;»</b><span>Sur l'écran bleu «&nbsp;Windows a protégé votre ordinateur&nbsp;», c'est le petit lien sous le texte. Ne clique pas sur «&nbsp;Ne pas exécuter&nbsp;».</span></li>
@@ -264,7 +272,7 @@
   </div>
 
   <div class="install-mac">
-    <h3><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M223.3,169.59a8.07,8.07,0,0,0-2.8-3.4C203.53,154.53,200,134.64,200,120c0-17.67,13.47-33.06,21.5-40.67a8,8,0,0,0,0-11.62C208.82,55.74,187.82,48,168,48a72.2,72.2,0,0,0-40,12.13,71.56,71.56,0,0,0-90.71,9.09A74.63,74.63,0,0,0,16,123.4a127.06,127.06,0,0,0,40.14,89.73A39.8,39.8,0,0,0,83.59,224h87.68a39.84,39.84,0,0,0,29.12-12.57,125,125,0,0,0,17.82-24.6C225.23,174,224.33,172,223.3,169.59Zm-34.63,30.94a23.76,23.76,0,0,1-17.4,7.47H83.59a23.82,23.82,0,0,1-16.44-6.51A111.14,111.14,0,0,1,32,123,58.5,58.5,0,0,1,48.65,80.47,54.81,54.81,0,0,1,88,64h.78A55.45,55.45,0,0,1,123,76.28a8,8,0,0,0,10,0A55.44,55.44,0,0,1,168,64a70.64,70.64,0,0,1,36,10.35c-13,14.52-20,30.47-20,45.65,0,23.77,7.64,42.73,22.18,55.3A105.82,105.82,0,0,1,188.67,200.53ZM128.23,30A40,40,0,0,1,167,0h1a8,8,0,0,1,0,16h-1a24,24,0,0,0-23.24,18,8,8,0,1,1-15.5-4Z"/></svg>Sur Mac</h3>
+    <h3>Sur Mac</h3>
     <div class="mac-cas">
       <div>
         <p class="mac-version">macOS 15 ou plus récent</p>
@@ -285,12 +293,12 @@
     </div>
   </div>
 
-  <p class="install-une-fois"><svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M136,80v43.47l36.12,21.67a8,8,0,0,1-8.24,13.72l-40-24A8,8,0,0,1,120,128V80a8,8,0,0,1,16,0Zm-8-48A95.44,95.44,0,0,0,60.08,60.15C52.81,67.51,46.35,74.59,40,82V64a8,8,0,0,0-16,0v40a8,8,0,0,0,8,8H72a8,8,0,0,0,0-16H49c7.15-8.42,14.27-16.35,22.39-24.57a80,80,0,1,1,1.66,114.75,8,8,0,1,0-11,11.64A96,96,0,1,0,128,32Z"/></svg><span><b>Une seule fois.</b> Les mises à jour automatiques s'installent ensuite sans ce message. Un doute avant d'installer&nbsp;? Écris à <a href="mailto:clipotheque.support@gmail.com">clipotheque.support@gmail.com</a>.</span></p>
+  <p class="install-une-fois"><span><b>Une seule fois.</b> Les mises à jour automatiques s'installent ensuite sans ce message. Un doute avant d'installer&nbsp;? Écris à <a href="mailto:clipotheque.support@gmail.com">clipotheque.support@gmail.com</a>.</span></p>
 </div></section>
 
 <aside class="suite" aria-label="Passer à l'achat"><div class="conteneur">
   <p><b>Dès 4,99&nbsp;€ par mois</b> ou 50&nbsp;€ à vie. Remboursé sous 14&nbsp;jours.</p>
-  <div class="suite-actions"><a class="btn sec" href="#faq">Suivant&nbsp;: FAQ<svg class="ic" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></a><a class="btn pri" href="#prix">Acheter</a></div>
+  <div class="suite-actions"><a class="btn sec" href="#faq">Suivant&nbsp;: FAQ</a><a class="btn pri" href="#prix">Acheter</a></div>
 </div></aside>
 </div>
 
@@ -325,7 +333,7 @@
 </main>
 
 <footer><div class="conteneur">
-  <span>© 2026 Clipothèque · <a href="mailto:clipotheque.support@gmail.com">clipotheque.support@gmail.com</a></span>
+  <span>© 2027 Clipothèque · <a href="mailto:clipotheque.support@gmail.com">clipotheque.support@gmail.com</a></span>
   <div class="liens"><a href="cgu.html">Conditions d'utilisation</a><a href="cgv.html">Conditions de vente</a><a href="remboursement.html">Remboursement</a><a href="confidentialite.html">Confidentialité</a><a href="mentions-legales.html">Mentions légales</a><a href="signalement.html">Signaler un contenu</a></div>
   <div class="avertissement">Clipothèque est un logiciel indépendant, sans lien avec Twitch Interactive, Inc. « Twitch » est une marque de son propriétaire, citée uniquement pour décrire la compatibilité.</div>
 </div></footer>
