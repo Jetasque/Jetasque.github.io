@@ -11,7 +11,7 @@ Pages légales, toutes reliées dans le pied de page de chaque page du site :
 
 | Page | Contenu |
 |---|---|
-| `clipotheque/mentions-legales.html` | Éditeur, directeur de la publication, hébergeur (serveur privé derrière Cloudflare), vente via Lemon Squeezy |
+| `clipotheque/mentions-legales.html` | Éditeur, directeur de la publication, hébergeur (GitHub Pages), vente via Lemon Squeezy |
 | `clipotheque/cgu.html` | Conditions d'utilisation : bon usage, contenus de tiers, propriété intellectuelle, logiciel fourni en l'état, responsabilité, droit français |
 | `clipotheque/cgv.html` | Conditions de vente et de licence (offres, 3 PC par clé, rétractation) |
 | `clipotheque/remboursement.html` | Remboursement sous 14 jours |
