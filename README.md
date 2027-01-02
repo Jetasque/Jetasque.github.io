@@ -36,7 +36,8 @@ Ces documents sont une base de travail et ne constituent pas un avis juridique.
 
 ## Hébergement Docker
 
-Le dossier `_docker/` permet de servir le site avec nginx dans Docker sur une autre machine.
+Le domaine clipotheque.com est servi par GitHub Pages (fichier `CNAME` à la racine du dépôt).
+Le dossier `_docker/` permet, en secours, de servir le site avec nginx dans Docker sur une autre machine.
 Mode d'emploi : `_docker/LISEZMOI.md`. Le dossier commence par `_` : GitHub Pages ne le publie pas.
 
 ## Licence
